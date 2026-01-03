@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "MD Copy",
+  "version": "0.1.0",
+  "description": "Copy main content as rich text and Markdown.",
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": ["activeTab", "clipboardWrite"],
+  "host_permissions": ["<all_urls>"],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
